@@ -47,12 +47,14 @@ Verify any tag with: `python -m src.cli verify <tx>`
 - Policy: spend cap 0.001 CELO/day, contract allowlist = the wallet itself,
   expiry 1 hour, revocable in one transaction.
 - Product review: `https://github.com/getontesting/bcelo/issues/1`
-- Note: the issue describes the **private-key** `grantSession` path failing at the
-  relay; we later succeeded with the **passkey** path via
-  `client.recoverFromPasskey({ rpId: 'docs.altana.network' })` on Celo, which produced
-  the wallet and session key above. Revoke transaction was not obtainable — the
-  WebAuthn prompt did not resolve in this environment. Wallet + session + policy
-  are verified on-chain.
+- The issue describes the **private-key** `grantSession` path failing at the relay;
+  the **passkey** path succeeded via
+  `client.recoverFromPasskey({ rpId: 'docs.altana.network' })` on Celo.
+- Revoke transaction:
+  `0x52178b56abb5113aca0e26c623592b34d51f3f59f346e83de213252294fdb96c`
+  (block 84419018, status 1). `client.revokeSession` returned `status: "revoked"`
+  with the account leg CONFIRMED on chain 42220. Wallet + session + policy + revoke
+  are all verified on-chain.
 
 ## ERC-8004 identity
 - agentId 10077, owner `0x2Ff10a4748902E82E82835Edef6d98c306e4ba38`

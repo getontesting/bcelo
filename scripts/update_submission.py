@@ -84,7 +84,9 @@ BASE += [
     "(blok 83294878, status sukses). "
     "Session key terdaftar di Keystore: 0xffa9945f8e0c23a9abb9a33b015858d0cedd1ee0fe2bc13d341e0b9e83985eaf. "
     "Policy: spend cap 0.001 CELO/hari, allowlist hanya wallet ini, expiry 1 jam, "
-    "dapat dicabut dalam satu transaksi. "
+    "dicabut dalam satu transaksi: revoke tx "
+    "0x52178b56abb5113aca0e26c623592b34d51f3f59f346e83de213252294fdb96c "
+    "(blok 84419018, status sukses, status='revoked'). "
     "Produk review: https://github.com/getontesting/bcelo/issues/1.",
 ]
 
