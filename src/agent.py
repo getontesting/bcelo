@@ -8,14 +8,15 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
-
-from web3 import Web3, HTTPProvider
-from eth_utils import to_checksum_address
+from typing import TYPE_CHECKING
 
 from . import erc20
-from .attribution import append_tag, code_from_repo, verify_tx
+from .attribution import _CODE_RE, append_tag, verify_tx
+from .compat import to_checksum_address
 from .config import CELO_MAINNET_CHAIN_ID, Settings
-from .textile import TextileClient
+
+if TYPE_CHECKING:  # pragma: no cover - web3 tidak wajib ada untuk test offline
+    from web3 import Web3
 
 
 def txhash(raw: object) -> str:
@@ -38,13 +39,14 @@ def check_settings(settings: Settings, taker: str) -> list[str]:
             "ATTRIBUTION_CODE masih placeholder — ganti dengan kode yang "
             "diberikan saat enroll sebelum transaksi dihitung."
         )
-    if settings.github_repo and "owner/" not in settings.github_repo:
-        derived = code_from_repo(settings.github_repo)
-        if derived != settings.attribution_code:
-            warnings.append(
-                f"Kode dari GITHUB_REPO = {derived}, tetapi ATTRIBUTION_CODE = "
-                f"{settings.attribution_code}. Cek lagi kode dari enrollment."
-            )
+    # Catatan: kode dari platform hackathon TIDAK diturunkan dari repo, jadi
+    # selisih dengan code_from_repo() adalah hal normal. Kita hanya memeriksa
+    # bentuknya supaya tidak ada tag rusak yang terkirim on-chain.
+    if not _CODE_RE.fullmatch(settings.attribution_code or ""):
+        warnings.append(
+            f"ATTRIBUTION_CODE {settings.attribution_code!r} tidak sesuai format "
+            "[a-z0-9_]{1,32}."
+        )
     return warnings
 
 
@@ -52,6 +54,8 @@ def send_tagged(
     w3: Web3, private_key: str, *, to: str, data: str, value: int = 0
 ) -> str:
     """Bangun, tandatangani, dan kirim transaksi mainnet."""
+    from web3 import Web3  # import lokal: hanya jalur on-chain yang butuh
+
     account = w3.eth.account.from_key(private_key)
     tx: dict = {
         "chainId": w3.eth.chain_id,
@@ -85,6 +89,9 @@ class PaymentResult:
 
 def pay_supplier(settings: Settings, *, dry_run: bool = False) -> PaymentResult | None:
     """Jalankan seluruh alur Track 1."""
+    from web3 import HTTPProvider, Web3
+    from .textile import TextileClient
+
     w3 = Web3(HTTPProvider(settings.rpc_url))
     account = w3.eth.account.from_key(settings.private_key)
     taker = to_checksum_address(account.address)

@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import hashlib
 import re
+from typing import TYPE_CHECKING
 
-from web3 import Web3
+if TYPE_CHECKING:  # pragma: no cover - web3 hanya untuk type hint & verify_tx
+    from web3 import Web3
 
 MARKER_HEX = "80218021802180218021802180218021"
 MARKER = bytes.fromhex(MARKER_HEX)

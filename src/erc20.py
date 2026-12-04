@@ -2,9 +2,14 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
-from web3 import Web3
-from eth_utils import to_checksum_address
+from . import abi
+
+from .compat import to_checksum_address
+
+if TYPE_CHECKING:  # pragma: no cover - hint saja, web3 tidak wajib ada
+    from web3 import Web3
 
 ERC20_ABI = [
     {
@@ -68,21 +73,24 @@ def decimals(w3: Web3, token: str) -> int:
     return contract(w3, token).functions.decimals().call()
 
 
+def contract_for_encoding(token: str):
+    """Contract object tanpa provider — cukup untuk encode calldata.
+
+    Butuh `web3`; jalur test offline memakai `src.abi` secara langsung.
+    """
+    from web3 import Web3  # import lokal supaya modul bisa dipakai tanpa web3
+
+    return Web3().eth.contract(address=to_checksum_address(token), abi=ERC20_ABI)
+
+
 def encode_transfer(token: str, recipient: str, amount: int) -> str:
-    return contract_for_encoding(token).encode_abi(
-        "transfer", [to_checksum_address(recipient), int(amount)]
-    )
+    """Encode `transfer` tanpa butuh `web3` (dipakai test offline)."""
+    return abi.encode_transfer(recipient, amount)
 
 
 def encode_approve(token: str, spender: str, amount: int) -> str:
-    return contract_for_encoding(token).encode_abi(
-        "approve", [to_checksum_address(spender), int(amount)]
-    )
-
-
-def contract_for_encoding(token: str):
-    """Contract object tanpa provider — cukup untuk encode calldata."""
-    return Web3().eth.contract(address=to_checksum_address(token), abi=ERC20_ABI)
+    """Encode `approve` tanpa butuh `web3` (dipakai test offline)."""
+    return abi.encode_approve(spender, amount)
 
 
 def to_atomic(amount: str | int | Decimal, token_decimals: int) -> int:

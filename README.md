@@ -25,6 +25,21 @@ cd sidecars && npm install && cd ..   # untuk x402 + Altana
 pytest -q
 ```
 
+### Test tanpa dependensi
+
+Test suite sengaja **tidak butuh `web3`, `eth-utils`, `dotenv`, `mcp`, atau
+akses jaringan**. CI menjalankannya di dua lingkungan: container minimal yang
+hanya punya `pytest`, dan instalasi lengkap dari `requirements.txt`.
+
+```bash
+python -m pytest -q     # 28 passed, tanpa .env dan tanpa RPC
+```
+
+Modul yang butuh library berat meng-import-nya secara lokal, dan
+`src/compat.py` menyediakan fallback murni-Python. Kalau paket opsional tidak
+ada, perintah yang benar-benar memerlukannya (mis. `signin`) berhenti dengan
+pesan jelas, bukan `ImportError` saat import modul.
+
 ## Perintah
 
 ```bash

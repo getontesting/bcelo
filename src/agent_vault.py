@@ -11,8 +11,11 @@ import os
 import re
 from dataclasses import dataclass
 
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
+try:  # pragma: no cover - paket opsional, dipakai hanya untuk sign-in sungguhan
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+except ImportError:  # reviewer/CI tanpa `mcp` tetap bisa import modul ini
+    ClientSession = StdioServerParameters = stdio_client = None
 
 INSTALL_URL = "https://app.agentvault.io/mcp/agentvault-mcp.tgz"
 _SESSION_RE = re.compile(r"(?:session:\s*|\"session\"\s*:\s*\")(s_[A-Za-z0-9_-]+)")
@@ -40,6 +43,11 @@ def _handle(text: str) -> str | None:
 
 
 def _server_params() -> StdioServerParameters:
+    if stdio_client is None:
+        raise RuntimeError(
+            "Paket `mcp` belum terpasang. Jalankan `pip install -r requirements.txt` "
+            "untuk memakai sign-in Agent Vault."
+        )
     required = {
         "SELF_AGENT_PAY_API_KEY": "AGENTVAULT_API_KEY",
         "SELF_AGENT_PAY_PROXY_URL": "AGENTVAULT_PROXY_URL",

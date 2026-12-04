@@ -1,5 +1,11 @@
+## Runtime penuh (dipakai untuk transaksi on-chain & Track 2).
+## Test suite sendiri tidak butuh satu pun dependensi di bawah ini —
+## `python -m pytest` lulus di container bersih yang hanya punya pytest.
 web3>=7.6,<8
 eth-account>=0.13,<1
 httpx>=0.28,<1
 python-dotenv>=1.0,<2
+mcp>=1.0,<3
+
+## Test runner.
 pytest>=8,<10

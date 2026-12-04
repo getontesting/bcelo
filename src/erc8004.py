@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import base64
 import json
-from typing import Any
-
-from eth_utils import to_checksum_address
-from web3 import Web3
+from typing import TYPE_CHECKING, Any
 
 from .agent import send_tagged
 from .attribution import append_tag
+from .compat import to_checksum_address
+
+if TYPE_CHECKING:  # pragma: no cover
+    from web3 import Web3
 
 IDENTITY_REGISTRY = "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
 

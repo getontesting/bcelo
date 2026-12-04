@@ -11,10 +11,9 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from eth_utils import to_checksum_address
-
 from . import erc20
 from .attribution import append_tag
+from .compat import to_checksum_address
 from .config import TOKENS
 
 SIDECARS = Path(__file__).resolve().parent.parent / "sidecars"

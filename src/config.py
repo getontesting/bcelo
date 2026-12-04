@@ -4,8 +4,13 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
-from dotenv import load_dotenv
-from eth_utils import to_checksum_address
+try:  # pragma: no cover - opsional untuk test offline
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover
+    def load_dotenv(*_args, **_kwargs):
+        return False
+
+from .compat import to_checksum_address
 
 load_dotenv()
 

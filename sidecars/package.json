@@ -15,6 +15,9 @@
     "@x402/fetch": "latest",
     "@x402/hono": "latest",
     "hono": "latest",
-    "viem": "latest"
+    "viem": "^2.58.10"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
   }
 }
