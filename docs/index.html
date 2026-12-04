@@ -142,7 +142,7 @@ python -m pytest -q
 const HASHES={
  "0xfadc5702…f955":"0xfadc5702d58a64c048b56316ad7731692305bd951544517479815833e2b2f955",
  "0x85c03b3a…0474":"0x85c03b3ad8ca8f72e0bc94ad0eb3c60a518efe238ae76e5f4f5ec11268520474",
- "0xf127380e…bf5f":"0xf127380e1ced32795356a7a790ec02189f46c05f5464ed178ade8b821aca9bf5",
+ "0xf127380e…9bf5":"0xf127380e1ced32795356a7a790ec02189f46c05f5464ed178ade8b821aca9bf5",
  "0xbf43879a…b938":"0xbf43879aa64748a5e618815cf3c3ed4461936eaa83653212da3806c08ebdb938",
  "0x6f2b41db…a59d":"0x6f2b41dba7ff712c4c0b985c7b4447533afaf638c932add92bb6412cac3ba59d",
  "0xcce959b4…cb30":"0xcce959b492afc755fa1b66f2b9f3516c2ed5b39b4b3f88728def4164b997cb30",
@@ -152,19 +152,19 @@ const HASHES={
  "0x24023a7b…a76":"0x24023a7b2c519283bbb89caf9e02914b3bc95d2726fad91dae43a704ac961a76",
  "0xf72b3bf1…cd1e":"0xf72b3bf1d7a6ce96b2c29b9b0dafb528ba0c5b0db8e425a6a9aba6f0eb29cd1e",
  "0xaa6b2919…2f21":"0xaa6b2919729b0f695bf1dab2b2789f50e578984e12a98d0a8092a62081fc2f21",
- "0x36f126e4…6384":"0x36f126e4a9f23aec7d7f96c9b48b477641efe25d7bbab26c4ca63a45cf163384",
+ "0x36f126e4…3384":"0x36f126e4a9f23aec7d7f96c9b48b477641efe25d7bbab26c4ca63a45cf163384",
  "0x52178b56…b96c":"0x52178b56abb5113aca0e26c623592b34d51f3f59f346e83de213252294fdb96c",
  "0x58330de1…0c7d9":"0x58330de18318988e6e79a5e3dd697c0c00ea134885c9c5e2da0aa86add30c7d9"
 };
 const DATA=[
  {key:"corridors",label:"1 · Stablecoin Corridors",who:"Textile FX",desc:"Five RFQ conversions, each approval → swap → payout, every transaction tagged with the platform-assigned ERC-8021 code.",
-  rows:[["USDT → IDRX","0xfadc5702…f955","0x85c03b3a…0474"],["USDT → cNGN","0xf127380e…bf5f","0xbf43879a…b938"],["USDT → IDRX (2)","0x6f2b41db…a59d","0xcce959b4…cb30"],["USDT → wBRL","0xf8e9207a…afc1","0x3988bf05…e59"],["USDT → wCOP","0x8d0af125…0731","0x24023a7b…a76"]]},
+  rows:[["USDT → IDRX","0xfadc5702…f955","0x85c03b3a…0474"],["USDT → cNGN","0xf127380e…9bf5","0xbf43879a…b938"],["USDT → IDRX (2)","0x6f2b41db…a59d","0xcce959b4…cb30"],["USDT → wBRL","0xf8e9207a…afc1","0x3988bf05…e59"],["USDT → wCOP","0x8d0af125…0731","0x24023a7b…a76"]]},
  {key:"vault",label:"2 · Agent Vault + x402",who:"Self",desc:"Agent signed in to GitHub through the Agent Vault MCP proxy using mock tokens — the real password never entered the agent context. Onchain settlement via Celo's native x402 facilitator.",
   rows:[["x402 /premium","0xf72b3bf1…cd1e","block 83290930"],["buy · Chainstack RPC","0xaa6b2919…2f21","$0.01 USDT"],["Agent Vault sign-in","github.com/login","filled 2/2 · looks signed in"],["PayTo (registered)","0x1B441d90…549B","seller wallet"]]},
  {key:"altana",label:"4 · Altana Agent Wallets",who:"Altana",desc:"Passkey-created smart wallet with a session key whose spend cap, contract allowlist and expiry are enforced onchain by the Keystore, then revoked in one confirmed transaction.",
-  rows:[["Wallet","0xBf39b7f2…Be0","passkey admin"],["Activation","0x36f126e4…6384","block 83294878 · success"],["Session key","0xffa9945f…eaf","cap 0.001 CELO/day"],["Revoke","0x52178b56…b96c","block 84419018 · status 1"],["Product review","issue #1","5,000 XP"]]},
+  rows:[["Wallet","0xBf39b7f2…Be0","passkey admin"],["Activation","0x36f126e4…3384","block 83294878 · success"],["Session key","<code>0xffa9945f…eaf</code>","granted via SDK, not a transaction"],["Revoke","0x52178b56…b96c","block 84419018 · status 1"],["Product review","issue #1","5,000 XP"]]},
  {key:"identity",label:"ERC-8004 · Identity",who:"Required in every track",desc:"Onchain identity minted from the agent wallet, with a data-URI registration file pointing to the real repository.",
-  rows:[["agentId","10077","owner 0x2Ff10a47…ba38"],["Register","0x95951d62…d66d","status 1"],["Refresh URI","0x58330de1…0c7d9","tag verified"],["X post","@CryptoBits03","@selfxyz @Celo"]]}
+  rows:[["agentId","10077","owner 0x2Ff10a47…ba38"],["Owner","0x2Ff10a47…ba38","ownerOf(10077) verified onchain"],["Refresh URI","0x58330de1…0c7d9","tag verified"],["X post","@CryptoBits03","@selfxyz @Celo"]]}
 ];
 const tabs=document.getElementById('tabs'), panels=document.getElementById('panels');
 DATA.forEach((d,i)=>{

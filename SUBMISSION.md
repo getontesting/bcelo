@@ -43,7 +43,9 @@ Verify any tag with: `python -m src.cli verify <tx>`
 - Passkey smart wallet: `0xBf39b7f2211128b5148d45eA28b4052349d2aBe0`
 - Activation tx: `0x36f126e4a9f23aec7d7f96c9b48b477641efe25d7bbab26c4ca63a45cf163384`
   (block 83294878, success)
-- Session key in Keystore: `0xffa9945f8e0c23a9abb9a33b015858d0cedd1ee0fe2bc13d341e0b9e83985eaf`
+- Session key id reported by the SDK:
+  `0xffa9945f8e0c23a9abb9a33b015858d0cedd1ee0fe2bc13d341e0b9e83985eaf`
+  (an SDK key id, not a transaction hash — it does not appear in calldata).
 - Policy: spend cap 0.001 CELO/day, contract allowlist = the wallet itself,
   expiry 1 hour, revocable in one transaction.
 - Product review: `https://github.com/getontesting/bcelo/issues/1`
