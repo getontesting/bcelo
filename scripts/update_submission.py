@@ -22,6 +22,9 @@ BOUNTIES = [
 ]
 
 DEMO_URL = "https://celo-corridor-agent-demo.onrender.com/"
+# Disajikan Render dengan Content-Type: video/mp4 (GitHub raw memakai
+# application/octet-stream, yang tidak diputar browser).
+VIDEO_URL = "https://celo-corridor-agent-demo.onrender.com/demo.mp4"
 
 DESCRIPTION = (
     "Agent Celo mainnet untuk pekerjaan nyata M RIFKI TRI ADITYA (freelance web3 developer): "
@@ -40,6 +43,7 @@ DESCRIPTION = (
 BASE: list[str] = ["npx.cmd", "--yes", "loopshouse", "project", "update",
                    "--event", "agents-open-for-business",
                    "--demo-url", DEMO_URL,
+                   "--video-url", VIDEO_URL,
                    "--description", DESCRIPTION]
 for bounty in BOUNTIES:
     BASE += ["--bounty-ids", bounty]
