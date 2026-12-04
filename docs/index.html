@@ -133,8 +133,8 @@ const DATA=[
   rows:[["USDT → IDRX","0xfadc5702…f955","0x85c03b3a…0474"],["USDT → cNGN","0xf127380e…bf5f","0xbf43879a…b938"],["USDT → IDRX (2)","0x6f2b41db…a59d","0xcce959b4…cb30"],["USDT → wBRL","0xf8e9207a…afc1","0x3988bf05…e59"],["USDT → wCOP","0x8d0af125…0731","0x24023a7b…a76"]]},
  {key:"vault",label:"2 · Agent Vault + x402",who:"Self",desc:"Agent signed in to GitHub through the Agent Vault MCP proxy using mock tokens — the real password never entered the agent context. Onchain settlement via Celo's native x402 facilitator.",
   rows:[["x402 /premium","0xf72b3bf1…cd1e","block 83290930"],["buy · Chainstack RPC","0xaa6b2919…2f21","$0.01 USDT"],["Agent Vault sign-in","github.com/login","filled 2/2 · looks signed in"],["PayTo (registered)","0x1B441d90…549B","seller wallet"]]},
- {key:"altana",label:"4 · Altana Agent Wallets",who:"Altana",desc:"Passkey-created smart wallet with a session key whose spend cap, contract allowlist and expiry are enforced onchain by the Keystore.",
-  rows:[["Wallet","0xBf39b7f2…Be0","passkey admin"],["Activation","0x36f126e4…6384","block 83294878 · success"],["Session key","0xffa9945f…eaf","cap 0.001 CELO/day"],["Product review","issue #1","5,000 XP"]]},
+ {key:"altana",label:"4 · Altana Agent Wallets",who:"Altana",desc:"Passkey-created smart wallet with a session key whose spend cap, contract allowlist and expiry are enforced onchain by the Keystore, then revoked in one confirmed transaction.",
+  rows:[["Wallet","0xBf39b7f2…Be0","passkey admin"],["Activation","0x36f126e4…6384","block 83294878 · success"],["Session key","0xffa9945f…eaf","cap 0.001 CELO/day"],["Revoke","0x52178b56…b96c","block 84419018 · status 1"],["Product review","issue #1","5,000 XP"]]},
  {key:"identity",label:"ERC-8004 · Identity",who:"Required in every track",desc:"Onchain identity minted from the agent wallet, with a data-URI registration file pointing to the real repository.",
   rows:[["agentId","10077","owner 0x2Ff10a47…ba38"],["Register","0x95951d62…d66d","status 1"],["Refresh URI","0x58330de1…0c7d9","tag verified"],["X post","@CryptoBits03","@selfxyz @Celo"]]}
 ];

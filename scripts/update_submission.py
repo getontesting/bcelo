@@ -32,7 +32,8 @@ DESCRIPTION = (
     "membayar per-request via x402 (0xf72b3bf1... blok 83290930), "
     "dan memanggil layanan pihak ketiga di usebuy.ai (0xaa6b2919..., $0.01 USDT). "
     "Altana passkey wallet 0xBf39... dengan session key berscoped "
-    "(0xffa9945f..., cap 0.001 CELO/hari, expiry 1 jam). "
+    "(0xffa9945f..., cap 0.001 CELO/hari, expiry 1 jam), dicabut dalam satu "
+    "transaksi (0x52178b56..., blok 84419018). "
     "Repo: https://github.com/getontesting/bcelo"
 )
 
