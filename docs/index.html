@@ -139,6 +139,23 @@ python -m pytest -q
 <div class="toast" id="toast">Copied</div>
 
 <script>
+const HASHES={
+ "0xfadc5702…f955":"0xfadc5702d58a64c048b56316ad7731692305bd951544517479815833e2b2f955",
+ "0x85c03b3a…0474":"0x85c03b3ad8ca8f72e0bc94ad0eb3c60a518efe238ae76e5f4f5ec11268520474",
+ "0xf127380e…bf5f":"0xf127380e1ced32795356a7a790ec02189f46c05f5464ed178ade8b821aca9bf5",
+ "0xbf43879a…b938":"0xbf43879aa64748a5e618815cf3c3ed4461936eaa83653212da3806c08ebdb938",
+ "0x6f2b41db…a59d":"0x6f2b41dba7ff712c4c0b985c7b4447533afaf638c932add92bb6412cac3ba59d",
+ "0xcce959b4…cb30":"0xcce959b492afc755fa1b66f2b9f3516c2ed5b39b4b3f88728def4164b997cb30",
+ "0xf8e9207a…afc1":"0xf8e9207a93cf741bad9fcc1cda9722ae598f3e7b2cf8ce3e98695cd5e82cafc1",
+ "0x3988bf05…e59":"0x3988bf050c9f2c758a22e5709f9fa66395ee661e30e5f124e36cf4f0e89c4e59",
+ "0x8d0af125…0731":"0x8d0af125a286d961412a08b20c1d7f2d1bc79c2f9c5a0e904fa138fdcb110731",
+ "0x24023a7b…a76":"0x24023a7b2c519283bbb89caf9e02914b3bc95d2726fad91dae43a704ac961a76",
+ "0xf72b3bf1…cd1e":"0xf72b3bf1d7a6ce96b2c29b9b0dafb528ba0c5b0db8e425a6a9aba6f0eb29cd1e",
+ "0xaa6b2919…2f21":"0xaa6b2919729b0f695bf1dab2b2789f50e578984e12a98d0a8092a62081fc2f21",
+ "0x36f126e4…6384":"0x36f126e4a9f23aec7d7f96c9b48b477641efe25d7bbab26c4ca63a45cf163384",
+ "0x52178b56…b96c":"0x52178b56abb5113aca0e26c623592b34d51f3f59f346e83de213252294fdb96c",
+ "0x58330de1…0c7d9":"0x58330de18318988e6e79a5e3dd697c0c00ea134885c9c5e2da0aa86add30c7d9"
+};
 const DATA=[
  {key:"corridors",label:"1 · Stablecoin Corridors",who:"Textile FX",desc:"Five RFQ conversions, each approval → swap → payout, every transaction tagged with the platform-assigned ERC-8021 code.",
   rows:[["USDT → IDRX","0xfadc5702…f955","0x85c03b3a…0474"],["USDT → cNGN","0xf127380e…bf5f","0xbf43879a…b938"],["USDT → IDRX (2)","0x6f2b41db…a59d","0xcce959b4…cb30"],["USDT → wBRL","0xf8e9207a…afc1","0x3988bf05…e59"],["USDT → wCOP","0x8d0af125…0731","0x24023a7b…a76"]]},
@@ -155,7 +172,13 @@ DATA.forEach((d,i)=>{
   b.onclick=()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('p-'+d.key).classList.add('active');};
   tabs.appendChild(b);
   const p=document.createElement('div'); p.className='panel'+(i===0?' active':''); p.id='p-'+d.key;
-  p.innerHTML=`<div class="card"><span class="pill">${d.who}</span><h3 style="margin-top:10px">${d.desc}</h3><table><tr><th>Item</th><th>Reference</th><th>Detail</th></tr>${d.rows.map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td></tr>`).join('')}</table></div>`;
+  p.innerHTML=`<div class="card"><span class="pill">${d.who}</span><h3 style="margin-top:10px">${d.desc}</h3><table><tr><th>Item</th><th>Reference</th><th>Detail</th></tr>${d.rows.map(r=>{
+    const full = HASHES[r[1]];
+    const ref = full
+      ? `<a href="https://celoscan.io/tx/${full}" target="_blank" rel="noopener" title="${full}"><code>${r[1]}</code></a>`
+      : `<code>${r[1]}</code>`;
+    return `<tr><td>${r[0]}</td><td>${ref}</td><td>${r[2]}</td></tr>`;
+  }).join('')}</table></div>`;
   panels.appendChild(p);
 });
 function copy(t){navigator.clipboard?.writeText(t).then(()=>{const el=document.getElementById('toast');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1600);});}
