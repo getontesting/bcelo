@@ -99,16 +99,27 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var
     <div id="panels"></div>
   </section>
 
+  <section id="watch">
+    <h2>Watch the walkthrough</h2>
+    <p class="sub">11-second clip: the tagged corridor transaction and the Altana session lifecycle.</p>
+    <div class="card" style="padding:14px">
+      <video id="demo-video" controls muted playsinline preload="metadata" style="width:100%;border-radius:10px;display:block;background:#000">
+        <source src="./demo.mp4" type="video/mp4">
+        Your browser cannot play this clip. <a href="./demo.mp4">Download it</a>.
+      </video>
+    </div>
+  </section>
+
   <section id="run">
     <h2>Run it yourself — no keys, no network</h2>
-    <p class="sub">The reviewer's offline concern is fixed: the suite is fully deterministic.</p>
+    <p class="sub">AskBots round 2 concern is fixed: the suite runs in a bare container with only <code>pytest</code> installed.</p>
     <div class="card" style="position:relative">
       <button class="copy" style="position:absolute;right:12px;top:12px" onclick="copy(document.getElementById('cmd').innerText)">Copy</button>
       <pre id="cmd">git clone https://github.com/getontesting/bcelo.git
 cd bcelo
 python -m pip install -r requirements.txt
 python -m pytest -q
-# → 15 passed in ~4s, fully offline</pre>
+# → 28 passed in ~0.4s, fully offline (no web3, no .env, no RPC)</pre>
     </div>
   </section>
 
@@ -123,7 +134,7 @@ python -m pytest -q
 
 <footer>
   Built for Agents Open for Business · submissions close 7 Dec 2026 · winners 11 Dec 2026<br>
-  AskBots round 1 feedback addressed: offline-safe tests + this live demo URL.
+  AskBots rounds 1 &amp; 2 addressed: offline-safe tests (28 passing in a bare container), clean npm audit, and this live demo.
 </footer>
 <div class="toast" id="toast">Copied</div>
 
