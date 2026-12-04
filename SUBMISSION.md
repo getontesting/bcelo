@@ -23,7 +23,12 @@ all tagged `celo_69fe50f9aa63` (15 tagged transactions):
 | USDT → wBRL | `0xf8e9207a93cf741bad9fcc1cda9722ae598f3e7b2cf8ce3e98695cd5e82cafc1` | `0x3988bf050c9f2c758a22e5709f9fa66395ee661e30e5f124e36cf4f0e89c4e59` |
 | USDT → wCOP | `0x8d0af125a286d961412a08b20c1d7f2d1bc79c2f9c5a0e904fa138fdcb110731` | `0x24023a7b2c519283bbb89caf9e02914b3bc95d2726fad91dae43a704ac961a76` |
 
-Other approval txs: `0xc61631e1`, `0x048a9864`, `0xf1c545ca`, `0x4e915916`, `0x22c42a53`.
+Other approval txs (all tagged, verified on-chain):
+`0xc61631e126886878d41d90369ff92f9ace18dea63e831597905cf230855e7a1e`,
+`0x048a98640a33ac314a14edf4da16839bee909512d3da2ebcaed1466178d9755b`,
+`0xf1c545cabc77a907f6a5e5b8bae00ef3d485e065cbf6f285a145bd20aa662750`,
+`0x4e915916feb976fd446708454e501cb718b64927aa6c01ee7d6e059cec23f90a`,
+`0x22c42a535cc0f2feddb8895a5663e8da8fdc6535ed26a543b25b815e08bf5a3b`.
 Verify any tag with: `python -m src.cli verify <tx>`
 
 ## Track 2 — Agent Vault + x402
