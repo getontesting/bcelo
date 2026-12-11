@@ -11,10 +11,17 @@ diikuti**. Yang dikerjakan:
 | 2 — Agent Vault + x402 | Login ke website biasa + bayar per-request | ✅ Python + sidecar Node |
 | 4 — Altana Agent Wallets | Session key: spend cap, allowlist, expiry, revoke | ✅ Python + sidecar Bun |
 
+## Hasil
+
+Submitted 7 Des 2026. Dari 157 proyek, 19 menerima bounty/XP; entry ini
+**tidak terpilih** di Track 1, 2, maupun 4 (pengumuman 11 Des 2026). Semua
+bukti on-chain di bawah tetap valid dan bisa diverifikasi di CeloScan.
+
 ## Timeline
 - 20 Nov: enroll + attribution tag + ERC-8004
 - 24 Nov & 4 Des: AskBots review
-- 7 Des 09:00 GMT: submission close · 11 Des: winners
+- 7 Des 09:00 GMT: submission close
+- 11 Des: pengumuman pemenang (tidak masuk daftar pemenang)
 
 ## Setup
 
@@ -32,7 +39,7 @@ akses jaringan**. CI menjalankannya di dua lingkungan: container minimal yang
 hanya punya `pytest`, dan instalasi lengkap dari `requirements.txt`.
 
 ```bash
-python -m pytest -q     # 28 passed, tanpa .env dan tanpa RPC
+python -m pytest -q     # 35 passed, tanpa .env dan tanpa RPC
 ```
 
 Modul yang butuh library berat meng-import-nya secara lokal, dan
@@ -108,13 +115,25 @@ python -m src.cli verify 0x...           # cek tag sebuah tx
 
 ## Status on-chain (Celo mainnet, terverifikasi)
 - ERC-8004 **agentId 10077**, owner = wallet agent
+  `0x2Ff10a4748902E82E82835Edef6d98c306e4ba38` (`ownerOf(10077)`)
 - Attribution tag **`celo_69fe50f9aa63`** — kode yang diasign platform Loops
   (bukan kode self-derived; cek dengan `loops project get`)
-- Track 1: swap Textile FX USDT→IDRX `0xfadc5702d58a64c048b56316ad7731692305bd951544517479815833e2b2f955`,
-  payout ke user eksternal `0x85c03b3ad8ca8f72e0bc94ad0eb3c60a518efe238ae76e5f4f5ec11268520474`
+- Track 1: **15 transaksi bertag** (5 approval + 5 swap + 5 payout) di 5 koridor
+  Textile FX (IDRX, cNGN, wBRL, wCOP). Contoh swap USDT→IDRX
+  `0xfadc5702d58a64c048b56316ad7731692305bd951544517479815833e2b2f955`,
+  payout ke penerima eksternal
+  `0x85c03b3ad8ca8f72e0bc94ad0eb3c60a518efe238ae76e5f4f5ec11268520474`
+  (daftar lengkap ada di `SUBMISSION.md`)
 - Track 2: x402 $0.10 USDT `0xf72b3bf1d7a6ce96b2c29b9b0dafb528ba0c5b0db8e425a6a9aba6f0eb29cd1e`
-  (blok 83290930)
-- Submission draft: `python scripts/submit.py`, kirim dengan `--video-url ... --confirm`
+  (blok 83290930); pembelian berbayar nyata $0.01 USDT
+  `0xaa6b2919729b0f695bf1dab2b2789f50e578984e12a98d0a8092a62081fc2f21`
+- Track 4: Altana passkey wallet `0xBf39b7f2211128b5148d45eA28b4052349d2aBe0`;
+  aktivasi session key
+  `0x36f126e4a9f23aec7d7f96c9b48b477641efe25d7bbab26c4ca63a45cf163384`;
+  revoke `0x52178b56abb5113aca0e26c623592b34d51f3f59f346e83de213252294fdb96c`
+  (blok 84419018, status 1)
+- Demo: https://celo-corridor-agent-demo.onrender.com/
+- Submission dikirim lewat `scripts/update_submission.py` (dijalankan `--confirm`
+  oleh pemilik akun)
 
-Track 4 (Altana) belum sukses: relay menolak dengan `RPC Request failed`.
-Self Agent ID tidak diikuti (tidak ada dokumen yang didukung).
+Self Agent ID tidak diikuti (tidak ada paspor yang didukung).
